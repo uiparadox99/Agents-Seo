@@ -46,6 +46,7 @@
         </div>
 
     </form>
+    @include('includes.foreign-jobs-notice')
     </div>
 @if(isset($jobs) && !is_null($jobs))
 <section id="content" class="container">
@@ -81,7 +82,7 @@
                             
                                 @if(!is_null($j->agent) && is_null($search_agent))
                                        
-                                        <p style="font-family:arial;"> <strong>Employer:</strong> <a href="{{url('agent/'.$j->agent->slug)}}" class="text-dark">{{$j->agent->business_name}}</a></p>
+                                        <p style="font-family:arial;"> <strong>Recruiting Agency:</strong> <a href="{{url('agent/'.$j->agent->slug)}}" class="text-dark">{{$j->agent->business_name}}</a></p>
                                 
                                 @endif
                                 @if(!empty($j->salary))

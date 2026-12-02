@@ -103,6 +103,7 @@
                <div style="" class="agent-detail-boxes">
                  <h3 class="text-capitalize mb-0">Foreign Jobs <a class="float-right btn btn-primary" href="{{url('foreign-jobs?agent='.$detail->id)}}" style="color:white !important">See All Jobs</a></h3>
                   <hr>
+                  @include('includes.foreign-jobs-notice')
 
                   <div class="row">
                   @foreach($detail->foreignJobs->take(9) as $j)
@@ -156,7 +157,7 @@
                                           @if(auth()->check() && auth()->user()->type == 'agent')
                                        @else
                                           <div class="text-center" style="margin-top:8px;">
-                                             <a href="https://beoe.gov.pk/foreign-jobs/{{$j->permission}}" class="btn btn-primary btn-sm" style="color:white !important;">Apply Now</a>
+                                             <a href="https://beoe.gov.pk/foreign-jobs/{{$j->permission}}" target="_blank" rel="noopener nofollow" class="btn btn-primary btn-sm" style="color:white !important;">Verify on BE&amp;OE</a>
                                           </div>
                                        @endif
                                           <!-- <p><strong>City</strong> : {{$j->agentCity}}</p> -->
